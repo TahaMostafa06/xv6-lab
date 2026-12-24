@@ -150,7 +150,7 @@ void vmprint(pagetable_t pagetable) {
       continue;
     }
     uint64 va = (uint64)i << PXSHIFT(2);
-    printf("..%p: pte %p pa %p\n", (void*)va, (void*)pte, (void*)PTE2PA(pte));
+    printf(" ..%p: pte %p pa %p\n", (void*)va, (void*)pte, (void*)PTE2PA(pte));
     if(pte & (PTE_R|PTE_W|PTE_X)) {
       continue;
     }
@@ -161,7 +161,7 @@ void vmprint(pagetable_t pagetable) {
         continue;
       }
       uint64 va2 = va | ((uint64)j << PXSHIFT(1));
-      printf(".. ..%p: pte %p pa %p\n", (void*)va2, (void*)pte2, (void*)PTE2PA(pte2));
+      printf(" .. ..%p: pte %p pa %p\n", (void*)va2, (void*)pte2, (void*)PTE2PA(pte2));
       if(pte2 & (PTE_R|PTE_W|PTE_X)) {
         continue;
       }
@@ -172,7 +172,7 @@ void vmprint(pagetable_t pagetable) {
           continue;
         }
         uint64 va3 = va2 | ((uint64)k << PXSHIFT(0));
-        printf(".. .. ..%p: pte %p pa %p\n", (void*)va3, (void*)pte3, (void*)PTE2PA(pte3));
+        printf(" .. .. ..%p: pte %p pa %p\n", (void*)va3, (void*)pte3, (void*)PTE2PA(pte3));
       }
     }
   }
