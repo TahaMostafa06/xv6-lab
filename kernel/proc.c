@@ -138,6 +138,7 @@ found:
     release(&p -> lock);
     return 0;
   }
+  memset(p->syscall, 0, PGSIZE);
   p -> usyscall -> pid = p -> pid;
 
   // An empty user page table.
@@ -167,6 +168,7 @@ freeproc(struct proc *p)
 {
   if(p -> usyscall)
     kfree((void*)p -> usyscall);
+  p -> usyscall = 0;
   if(p->trapframe)
     kfree((void*)p->trapframe);
   p->trapframe = 0;
